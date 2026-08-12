@@ -1,0 +1,55 @@
+# =====================================================================
+# DATOS PERSONALES — nunca se suben.
+# El dataset son fotos y videos de personas reales identificables.
+# =====================================================================
+Dataset/
+Videos/
+Proyecto/datos/
+Proyecto/salidas/
+
+# Modelos entrenados: pesos binarios, y los SVM codifican rasgos
+# biométricos de las personas del dataset.
+Proyecto/modelos/
+*.pkl
+*.pt
+*.onnx
+
+# =====================================================================
+# Entorno virtual de Python
+# =====================================================================
+env/
+venv/
+.venv/
+
+# =====================================================================
+# Python
+# =====================================================================
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# =====================================================================
+# Multimedia y documentos (red de seguridad: solo se sube código)
+# =====================================================================
+*.mp4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.tif
+*.docx
+*.pdf
+
+# =====================================================================
+# Herramientas locales y sistema operativo
+# =====================================================================
+.claude/
+*.log
+.DS_Store
+Thumbs.db

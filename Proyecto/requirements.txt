@@ -1,0 +1,9 @@
+# Requiere Python 3.10 - 3.12 (PyTorch no publica ruedas para 3.13/3.14)
+ultralytics>=8.3.0
+lap>=0.5.12          # requerido por ByteTrack (seguimiento)
+opencv-python>=4.8.0
+scikit-image>=0.21.0
+scikit-learn>=1.3.0
+numpy>=1.24.0
+joblib>=1.3.0
+matplotlib>=3.7.0
