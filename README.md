@@ -180,7 +180,10 @@ Proyecto/
 
 ## Aviso sobre datos personales
 
-Este sistema procesa datos biométricos. El dataset se construyó con el
-consentimiento de las personas participantes y para fines exclusivamente
-académicos. Ni las imágenes, ni los videos, ni los modelos entrenados —que
-codifican rasgos biométricos— se publican en este repositorio.
+Este sistema procesa datos biométricos, con fines exclusivamente académicos.
+
+Ni las imágenes, ni los videos, ni los modelos entrenados —que codifican rasgos
+biométricos— se publican en este repositorio. Además, en la documentación y en
+los comentarios del código las personas del dataset aparecen como
+`Persona 01`…`Persona 15`, no con su nombre real: las mediciones por individuo
+siguen siendo legibles sin identificar a nadie.

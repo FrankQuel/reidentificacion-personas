@@ -65,7 +65,7 @@ MARGEN_ROSTRO           = 0.25    # margen alrededor de la caja facial
 #   DATASET: el Ing. pide "frontal, ligeros giros" -> algo mas permisivo, pero
 #     sin llegar al perfil cerrado, donde solo se ve la oreja y todas las
 #     personas se parecen entre si.
-# Medido sobre los 1252 recortes: a 0.45 quedan 767 y Alejandro Torres se
+# Medido sobre los 1252 recortes: a 0.45 quedan 767 y Persona 01 se
 # queda con 7 (por debajo del minimo); a 0.75 quedan 992 y el minimo sube a 13.
 TOLERANCIA_FRONTAL         = 0.45
 TOLERANCIA_FRONTAL_DATASET = 0.75
@@ -88,8 +88,8 @@ MIN_MUESTRAS_AREA = 5
 # el contorno de la cabeza y el pelo, que se parecen entre personas: el margen
 # medido (parecido consigo mismo menos parecido al mas cercano) sale NEGATIVO
 # en 9 de 14 personas. Con 8x8 entra el detalle interno del rostro. Medido:
-#   16x16 -> Ariel F1 0.85 · Klever 0.52
-#    8x8  -> Ariel F1 0.92 · Klever 0.73   (accuracy global igual, Rank-5 mejor)
+#   16x16 -> Persona 02 F1 0.85 · Persona 13 0.52
+#    8x8  -> Persona 02 F1 0.92 · Persona 13 0.73   (accuracy global igual, Rank-5 mejor)
 # Cuesta 3.1 ms por rostro frente a 1.9 ms, despreciable sobre los 77 ms que
 # tarda cada fotograma completo.
 HOG_ROSTRO = dict(orientations=9, pixels_per_cell=(8, 8),
@@ -284,16 +284,16 @@ DESCRIPTORES_REID = ('hog',)
 # usuario. Precision = de las pistas que reciben nombre, cuantas aciertan.
 #   umbral  correctas  erroneas  precision   quien entra o sale
 #    0.80       11         0       100 %
-#    0.75       12         0       100 %     + Klever
+#    0.75       12         0       100 %     + Persona 13
 #    0.70       12         0       100 %
-#    0.65       12         1      92.3 %     + Eduardo, pero con nombre erroneo
-#    0.60       12         1      92.3 %     - John, + Eduardo
-#    0.55       13         1      92.9 %     + Ariel Rubio            <- elegido
-#    0.50       17         2      89.5 %     + Elias, Danny, Mateo, Alejandro
-#    0.45       19         3      86.4 %     + Matias, Christopher, John
+#    0.65       12         1      92.3 %     + Persona 05, pero con nombre erroneo
+#    0.60       12         1      92.3 %     - Persona 12, + Persona 05
+#    0.55       13         1      92.9 %     + Persona 02            <- elegido
+#    0.50       17         2      89.5 %     + Persona 06, Persona 04, Persona 14, Persona 01
+#    0.45       19         3      86.4 %     + Persona 15, Persona 03, Persona 12
 # 0.65 y 0.60 estan DOMINADOS por 0.70: anaden un error sin anadir ninguna
-# pista correcta. El equilibrio real es 0.55: gana una pista, recupera a Ariel
-# Rubio y mantiene la precision en 92.9 %, por encima del 90 % que pide el Ing.
+# pista correcta. El equilibrio real es 0.55: gana una pista, recupera a Persona 02
+# Persona 02 y mantiene la precision en 92.9 %, por encima del 90 % que pide el Ing.
 # En 0.50 la cobertura da un salto grande (17 pistas) pero la precision baja a
 # 89.5 % y deja de cumplir el criterio; se deja accesible con --umbral-reid.
 UMBRAL_REID = 0.55

@@ -123,14 +123,14 @@ completo. Son fotos de celular, no recortes.
 
 | Persona | Fotos | | Persona | Fotos |
 |---|---|---|---|---|
-| John Guerrero | 465 | | Danny Chicaiza | 79 |
-| Matías Tonato | 227 | | Ariel Rubio | 76 |
-| Joel Andrade | 210 | | Christopher Guaña | 67 |
-| Estefania Guano | 200 | | Klever Pérez | 46 |
-| Elias Jacome | 112 | | Mateo Ramos | 41 |
-| Franklin Hallo | 112 | | Alejandro Torres | 31 |
-| Eduardo Carrera | 82 | | Evelyn Zapata | 22 |
-| | | | Emily Panchi | 20 |
+| Persona 12 | 465 | | Persona 04 | 79 |
+| Persona 15 | 227 | | Persona 02 | 76 |
+| Persona 11 | 210 | | Persona 03 | 67 |
+| Persona 08 | 200 | | Persona 13 | 46 |
+| Persona 06 | 112 | | Persona 14 | 41 |
+| Persona 10 | 112 | | Persona 01 | 31 |
+| Persona 05 | 82 | | Persona 09 | 22 |
+| | | | Persona 07 | 20 |
 
 ### Videos — `Videos/`
 
@@ -347,17 +347,17 @@ ahorra calcular HoG sobre 514 de 1 464 torsos.
 
 #### RESUELTO: era un sesgo del clasificador, no la ropa
 
-Mateo Ramos, Eduardo Carrera y Ariel Rubio no recibían nombre nunca. La primera
+Persona 14, Persona 05 y Persona 02 no recibían nombre nunca. La primera
 explicación —«prenda oscura lisa sin bordes que HoG pueda medir»— **era falsa** y
 los datos la desmienten:
 
 | Persona | Brillo medio | Energía de bordes | Acierto |
 |---|---|---|---|
-| Matías Tonato | **18,1** (el más oscuro de los 15) | 33,5 | **60,6 %** |
-| Mateo Ramos | 38,0 | **49,7** | **11,2 %** |
-| Klever Pérez | 42,2 | **49,7** | **85,0 %** |
+| Persona 15 | **18,1** (el más oscuro de los 15) | 33,5 | **60,6 %** |
+| Persona 14 | 38,0 | **49,7** | **11,2 %** |
+| Persona 13 | 42,2 | **49,7** | **85,0 %** |
 
-Matías es el más oscuro y funciona; Mateo y Klever tienen idéntica energía de
+Persona 15 es el más oscuro y funciona; Persona 14 y Persona 13 tienen idéntica energía de
 bordes con resultados opuestos. Se probaron tres hipótesis y las tres fallaron:
 brillo (correlación +0,367 con el acierto), bordes (+0,417) y parecido con el
 vecino más cercano en la galería (**−0,058**).
@@ -365,8 +365,8 @@ vecino más cercano en la galería (**−0,058**).
 **La causa real es un sesgo entre clases.** Mirando precisión y recall por
 separado:
 
-- Klever Pérez: precisión **0,223**, recall 0,850 → absorbe lo dudoso
-- Mateo Ramos: precisión **0,684**, recall 0,112 → cuando lo elige acierta, pero
+- Persona 13: precisión **0,223**, recall 0,850 → absorbe lo dudoso
+- Persona 14: precisión **0,684**, recall 0,112 → cuando lo elige acierta, pero
   casi nunca lo elige
 
 El espacio de HoG está saturado: los centros de las quince clases se parecen
@@ -378,7 +378,7 @@ de biometría, adaptada para que el vector siga siendo una distribución de
 probabilidad y los umbrales conserven su significado. Cada identidad se divide
 por su media acumulada y se renormaliza.
 
-| | Accuracy | macro-F1 | Mateo | Eduardo | Ariel | Klever | Matías |
+| | Accuracy | macro-F1 | Persona 14 | Persona 05 | Persona 02 | Persona 13 | Persona 15 |
 |---|---|---|---|---|---|---|---|
 | Sin corregir | 0,5075 | 0,5262 | 0,184 | 0,178 | 0,354 | 0,362 | 0,507 |
 | **Corregido** | **0,5669** | **0,5777** | **0,361** | **0,219** | **0,386** | **0,446** | **0,531** |
@@ -394,18 +394,18 @@ recalibrar bajó el resultado de 12 a 10 pistas correctas.
 
 #### Nota histórica: la hipótesis descartada de la prenda oscura
 
-Mateo Ramos, Eduardo Carrera y Ariel Rubio no reciben nombre en el video 4.
+Persona 14, Persona 05 y Persona 02 no reciben nombre en el video 4.
 Confusiones medidas:
 
-- Mateo Ramos → Eduardo Carrera (59), Klever Pérez (28)
-- Eduardo Carrera → Klever Pérez (54)
-- Ariel Rubio → Matías Tonato (26)
+- Persona 14 → Persona 05 (59), Persona 13 (28)
+- Persona 05 → Persona 13 (54)
+- Persona 02 → Persona 15 (26)
 
-Los cuatro llevan prenda oscura lisa, y **Klever Pérez actúa de agujero negro**:
+Los cuatro llevan prenda oscura lisa, y **Persona 13 actúa de agujero negro**:
 recall 0,850 con precisión 0,223. Intentos de arreglo, todos medidos y todos
 fallidos:
 
-| Variante | Accuracy | F1 Mateo | F1 Eduardo | F1 Ariel |
+| Variante | Accuracy | F1 Persona 14 | F1 Persona 05 | F1 Persona 02 |
 |---|---|---|---|---|
 | **Actual (64×128, celda 16, gris)** | **0,512** | 0,156 | 0,201 | 0,364 |
 | + CLAHE | 0,503 | 0,112 | 0,077 | 0,367 |
@@ -415,7 +415,7 @@ fallidos:
 
 Una chaqueta negra lisa vista por detrás **no tiene bordes**, y HoG mide bordes.
 No hay ajuste que invente información ausente en la imagen. Con el umbral en
-0,85 esas personas no reciben nombre, que es preferible a que las llamen Klever.
+0,85 esas personas no reciben nombre, que es preferible a que las llamen Persona 13.
 
 #### Resultado final por pista
 
@@ -433,8 +433,8 @@ para entrenar:**
 | Detecciones con nombre | 53 % |
 | Cobertura dentro de las pistas nombradas | 40 – 97 % |
 
-Entre las quince están **Eduardo Carrera (83 %) y Ariel Rubio (95 %)**, que
-antes de la corrección de sesgo no aparecían nunca. Solo Mateo Ramos sigue sin
+Entre las quince están **Persona 05 (83 %) y Persona 02 (95 %)**, que
+antes de la corrección de sesgo no aparecían nunca. Solo Persona 14 sigue sin
 recibir nombre a este umbral; con `--umbral-reid 0.50` también entra.
 
 El barrido por pista que eligió este punto está en `config.py`. Conviene
@@ -495,10 +495,10 @@ reconoce a simple vista por la ropa:
 
 | Pista | Prenda | Mejor candidato | prob | margen | simil |
 |---|---|---|---|---|---|
-| 60 | jersey de rayas | Evelyn Zapata ✔ | 0,40 | 0,29 | 0,68 |
-| 35 | chaqueta camel | John Guerrero ✔ | 0,35 | 0,25 | 0,47 |
-| 137 | abrigo magenta | Emily Panchi ✔ | 0,32 | 0,24 | 0,40 |
-| 122 | sudadera camel con letras | Emily Panchi ✘ | 0,13 | 0,01 | 0,24 |
+| 60 | jersey de rayas | Persona 09 ✔ | 0,40 | 0,29 | 0,68 |
+| 35 | chaqueta camel | Persona 12 ✔ | 0,35 | 0,25 | 0,47 |
+| 137 | abrigo magenta | Persona 07 ✔ | 0,32 | 0,24 | 0,40 |
+| 122 | sudadera camel con letras | Persona 07 ✘ | 0,13 | 0,01 | 0,24 |
 
 El candidato correcto sale primero en varios casos, pero con probabilidades de
 0,3–0,4 frente al umbral 0,50 calibrado con datos frontales. **El sistema
@@ -540,7 +540,7 @@ Cada punto se verificó experimentalmente en el desarrollo previo.
 
 **OpenCV y las rutas con tildes o ñ.** En Windows `cv2.imread()` y
 `cv2.imwrite()` convierten la ruta a la página de códigos del sistema y **fallan
-sin lanzar excepción** con nombres como `Klever Pérez` o `Christopher Guaña`:
+sin lanzar excepción** cuando la carpeta de una persona lleva una tilde o una ñ:
 devuelven `None` y esas personas desaparecen del entrenamiento sin ningún aviso.
 Usar siempre un módulo propio que abra el archivo con Python y delegue en OpenCV
 solo la decodificación de bytes. **Nunca `cv2.imread` / `cv2.imwrite` directos.**
@@ -559,8 +559,8 @@ cada 10 y otro que los analice todos asignan numeraciones distintas: la "pista
 15" no es la misma persona. **Detectar y etiquetar deben ocurrir en la misma
 pasada.**
 
-**Nombres duplicados.** Si la misma persona queda como `Alejandro` y
-`Alejandro Torres`, el SVM aprende dos clases para un solo individuo y se
+**Nombres duplicados.** Si la misma persona queda como `Persona 01` y
+`Persona 01`, el SVM aprende dos clases para un solo individuo y se
 confunde justo entre ellas. Usar una tabla de alias que unifique al cargar, sin
 renombrar carpetas.
 
@@ -667,8 +667,8 @@ bin entero. Al descartar el canal V el Rank-1 crudo del color sube de 0,4175 a
 
 **2. HoG del torso aquí no mide silueta, mide estampado.** Sobre un recorte de
 64×128 con celdas de 16×16 lo que captura son los bordes internos de la prenda:
-las letras de la sudadera de Christopher, los cuadros de la camisa de Elías, las
-rayas del jersey de Evelyn, el logo de la chaqueta de Danny. La tesis mide
+las letras de la sudadera de Persona 03, los cuadros de la camisa de Elías, las
+rayas del jersey de Persona 09, el logo de la chaqueta de Persona 04. La tesis mide
 silueta corporal sobre el cuerpo completo, que es otra cosa.
 
 Se añadió una columna **«crudo»** a la ablación —coseno directo sobre el
@@ -854,7 +854,7 @@ intermitente) o que la caja crezca respecto al inicio de la pista
 - [x] Estructura del proyecto y entorno (Python 3.12, modelos descargados)
 - [x] Recorte y alineación: **1 230 extraídos · 903 usados (tope 100) · 15 personas**
 - [x] Entrenamiento del SVM: **accuracy 0,905 · macro-F1 0,86 · Rank-5 0,965**
-- [ ] Ampliar fotos de Emily Panchi (9) y Klever Pérez (21)
+- [ ] Ampliar fotos de Persona 07 (9) y Persona 13 (21)
 - [x] Extracción de rostros de prueba desde los videos
 - [x] Medición de accuracy y de rechazo de desconocidos: **0,980 · 0 % coladas**
 - [x] Ejecución sobre video con visualización (`ejecutar_video.py`)
@@ -913,7 +913,7 @@ tramo 66–90 s:
 
 | | antes | con histéresis |
 |---|---|---|
-| John Guerrero | 89 fotogramas, hasta t = 82,5 s | **105, hasta t = 84,0 s** |
+| Persona 12 | 89 fotogramas, hasta t = 82,5 s | **105, hasta t = 84,0 s** |
 | Elías Jácome | 71 fotogramas, hasta t = 81,0 s | **94, hasta t = 83,3 s** |
 
 Sobre el video completo: **1 337 detecciones con nombre frente a 1 204** (+11 %),
@@ -962,7 +962,7 @@ interoculares): a 0,45 quedaban 767 recortes y el mínimo por persona era 7; a
 
 **Orden de muestreo.** `preparar_rostros.py` recorría las fotos en orden
 alfabético y cortaba al llegar al máximo. Las fotos de una sesión vienen
-agrupadas por pose, así que Joel Andrade se quedó con 150 recortes que eran
+agrupadas por pose, así que Persona 11 se quedó con 150 recortes que eran
 todos la ráfaga de perfil del principio. Se recorre en orden aleatorio con
 semilla fija.
 
@@ -979,17 +979,17 @@ Eso explica lo que a primera vista no cuadra:
 
 | Persona | Recortes | Margen | F1 | Por qué |
 |---|---|---|---|---|
-| Evelyn Zapata | 21 | −0,000 | 1,00 | Una sola apariencia, misma sesión |
-| Mateo Ramos | 14 | **+0,132** | 1,00 | Recortes casi idénticos entre sí |
-| Klever Pérez | 21 | −0,005 | 0,52 | Mezcla frontales, perfiles e iluminaciones |
-| Ariel Rubio | 55 | −0,004 | 0,85 | Reparte 55 recortes entre 4 apariencias: con gorra, sin gorra, con gafas, sin gafas |
+| Persona 09 | 21 | −0,000 | 1,00 | Una sola apariencia, misma sesión |
+| Persona 14 | 14 | **+0,132** | 1,00 | Recortes casi idénticos entre sí |
+| Persona 13 | 21 | −0,005 | 0,52 | Mezcla frontales, perfiles e iluminaciones |
+| Persona 02 | 55 | −0,004 | 0,85 | Reparte 55 recortes entre 4 apariencias: con gorra, sin gorra, con gafas, sin gafas |
 
 No es la cantidad de recortes, es **cuántos hay por cada apariencia distinta**.
 
 Con celdas de 8×8 el descriptor capta el detalle interno del rostro y no solo
 el contorno de la cabeza y el pelo, que se parecen entre personas:
 
-| Descriptor | Dim | Accuracy | Rank-5 | Ariel | Klever |
+| Descriptor | Dim | Accuracy | Rank-5 | Persona 02 | Persona 13 |
 |---|---|---|---|---|---|
 | HoG 16×16 | 1 764 | 0,9409 | 0,9798 | 0,85 | 0,52 |
 | **HoG 8×8** | 8 100 | 0,9399 | 0,9818 | **0,92** | **0,73** |
@@ -1160,12 +1160,12 @@ sesgo el resultado:
 
 | Persona | Recortes | F1 | Se confunde con |
 |---|---|---|---|
-| Alejandro Torres | 7 | — (fuera del modelo) | — |
-| Emily Panchi | 9 | **0,00** | Estefania Guano, Ariel Rubio |
-| Klever Pérez | 21 | 0,82 | Elias Jacome |
-| Ariel Rubio | 55 | 0,79 | Joel Andrade, Matías Tonato |
+| Persona 01 | 7 | — (fuera del modelo) | — |
+| Persona 07 | 9 | **0,00** | Persona 08, Persona 02 |
+| Persona 13 | 21 | 0,82 | Persona 06 |
+| Persona 02 | 55 | 0,79 | Persona 11, Persona 15 |
 
-Necesitan más fotos frontales. No es solo cantidad: Mateo Ramos alcanza F1 1,00
+Necesitan más fotos frontales. No es solo cantidad: Persona 14 alcanza F1 1,00
 con 14 recortes porque son nítidos y frontales. Lo que falta es variedad de
 tomas frontales bien enfocadas.
 
@@ -1175,7 +1175,7 @@ La fase 2 (re-identificación) no arranca hasta que la 1 esté medida y validada
 
 ## 10. Pendientes por confirmar
 
-- **Estefania Guano** es nueva respecto al proyecto anterior y sus 200 fotos son
+- **Persona 08** es nueva respecto al proyecto anterior y sus 200 fotos son
   de WhatsApp, no de la sesión fotográfica. Confirmar si aparece en los 4 videos.
 - **Matheo Oña** no tiene fotos. Si participa, hay que tomárselas.
 - Unir los videos: se recomienda procesar los 4 por separado y concatenar los 4

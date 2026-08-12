@@ -22,9 +22,9 @@ DESCONOCIDO = 'Desconocido'
 class CorrectorSesgo:
     """Corrige el sesgo del SVM hacia unas identidades sobre otras.
 
-    El problema, medido sobre el video 4: Klever Perez sale con precision 0.223
-    y recall 0.850 -el modelo le adjudica casi todo lo dudoso- mientras Mateo
-    Ramos sale con precision 0.684 y recall 0.112: cuando el modelo lo elige
+    El problema, medido sobre el video 4: Persona 13 sale con precision 0.223
+    y recall 0.850 -el modelo le adjudica casi todo lo dudoso- mientras Persona 14
+    Persona 14 sale con precision 0.684 y recall 0.112: cuando el modelo lo elige
     acierta, pero casi nunca lo elige. No es falta de informacion, es que en un
     espacio saturado la frontera se coloca mal y unas clases absorben las
     predicciones de otras.
@@ -107,8 +107,8 @@ class GestorReID:
         # Ya confirmado antes: se conserva mientras conserve respaldo, PERO no
         # si otro nombre lo esta superando. Sin esa segunda condicion, un nombre
         # equivocado se sostenia varios segundos aunque el correcto ya fuese
-        # mayoritario: medido sobre la pista 248 del video 4, Eduardo Carrera
-        # aparecia como Klever Perez durante 4,2 s. Mas vale un hueco sin nombre
+        # mayoritario: medido sobre la pista 248 del video 4, Persona 05
+        # aparecia como Persona 13 durante 4,2 s. Mas vale un hueco sin nombre
         # que un nombre que ya sabemos que va perdiendo.
         previo = self.confirmados.get(track_id)
         if previo is not None:
